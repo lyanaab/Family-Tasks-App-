@@ -59,7 +59,7 @@ class _ParentChildTasksPageState extends State<ParentChildTasksPage> {
       .collection('children')
       .doc(widget.childId);
 
-  /// ✅ Stream بدون orderBy وبدون where مزدوج (عشان ما نحتاج index)
+
   Stream<QuerySnapshot<Map<String, dynamic>>> _tasksStream() {
     return _tasksRef.where('assignedChildId', isEqualTo: widget.childId).snapshots();
   }
@@ -269,7 +269,7 @@ class _ParentChildTasksPageState extends State<ParentChildTasksPage> {
     return 0;
   }
 
-  // ----------------- ADD TASK (BottomSheet) -----------------
+
   Future<void> _addTaskBottomSheet() async {
     final titleC = TextEditingController();
     final descC = TextEditingController();
@@ -548,7 +548,7 @@ class _ParentChildTasksPageState extends State<ParentChildTasksPage> {
     );
   }
 
-  // ----------------- PAGE -----------------
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
@@ -608,17 +608,17 @@ class _ParentChildTasksPageState extends State<ParentChildTasksPage> {
 
               final allDocs = snapshot.data?.docs ?? [];
 
-              // ✅ احصائيات للـ summary (بدون استعلامات إضافية)
+
               final pendingCount = allDocs.where((d) => (d.data()['status'] ?? '') == 'submitted').length;
               final totalCount = allDocs.length;
 
-              // ✅ فلترة محلية
+
               var docs = allDocs.where((d) {
                 final status = (d.data()['status'] ?? 'assigned').toString();
                 return _matchesFilter(status);
               }).toList();
 
-              // ✅ ترتيب محلي (الأحدث أولاً)
+
               docs.sort((a, b) => _createdAtMs(b.data()).compareTo(_createdAtMs(a.data())));
 
               return CustomScrollView(
@@ -906,7 +906,7 @@ class _StatChip extends StatelessWidget {
   }
 }
 
-/* ------------------------------ FILTERS ------------------------------ */
+
 
 class _SegmentFilters extends StatelessWidget {
   final _TaskFilter value;
@@ -970,7 +970,7 @@ class _SegmentFilters extends StatelessWidget {
   }
 }
 
-/* ------------------------------ TASK CARD ------------------------------ */
+
 
 class _TaskCardClean extends StatelessWidget {
   final String title;
@@ -1120,7 +1120,6 @@ class _StatusBadge extends StatelessWidget {
   }
 }
 
-/* ------------------------------ EMPTY ------------------------------ */
 
 class _EmptyState extends StatelessWidget {
   const _EmptyState();
@@ -1168,7 +1167,7 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-/* ----------------------- Small building blocks ----------------------- */
+
 
 class _SmallIconButton extends StatelessWidget {
   final IconData icon;

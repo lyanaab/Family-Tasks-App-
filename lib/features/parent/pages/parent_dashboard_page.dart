@@ -4,7 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-// ✅ use aliases to avoid name collisions
+
 import 'package:finalproject/features/parent/pages/parent_child_submissions_page.dart'
 as submissions;
 import 'package:finalproject/features/parent/pages/parent_child_achievements_page.dart'
@@ -29,7 +29,7 @@ class ParentDashboardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
 
-    // ✅ safety (بدون crash)
+
     if (user == null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!context.mounted) return;
@@ -229,7 +229,7 @@ class ParentDashboardPage extends StatelessWidget {
                                   );
                                 },
 
-                                // ✅ fixed: use prefixed submissions page
+
                                 onSubmissions: () {
                                   Navigator.push(
                                     context,
@@ -244,7 +244,7 @@ class ParentDashboardPage extends StatelessWidget {
                                   );
                                 },
 
-                                // ✅ fixed: use prefixed achievements page + correct class name
+
                                 onAchievements: () {
                                   Navigator.push(
                                     context,
@@ -398,7 +398,7 @@ class ParentDashboardPage extends StatelessWidget {
   }
 }
 
-/* ---------------- UI helpers ---------------- */
+
 
 class _Card extends StatelessWidget {
   final Widget child;

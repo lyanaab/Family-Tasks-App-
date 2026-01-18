@@ -41,16 +41,16 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
       .collection('children')
       .doc(widget.childId);
 
-  // Cache for tasks (avoid FutureBuilder per item)
+
   final Map<String, Map<String, dynamic>> _taskCache = {};
   final Set<String> _loadingTaskIds = {};
 
-  /// ✅ الحل الثاني: بدون orderBy => ما في index
-  /// بس where على childId
+
+
   Query<Map<String, dynamic>> get _pendingQuery => _submissionsRef
       .where('childId', isEqualTo: widget.childId);
 
-  // ----------------- UI helpers -----------------
+
 
   void _showImageDialog(String url) {
     showDialog(
@@ -102,11 +102,11 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
 
   DateTime _tsToDateSafe(dynamic v) {
     if (v is Timestamp) return v.toDate();
-    // لو كان String/num/null… بنعتبره قديم
+
     return DateTime.fromMillisecondsSinceEpoch(0);
   }
 
-  // ----------------- DATA: batch fetch tasks -----------------
+
 
   Future<void> _ensureTasksLoaded(List<String> taskIds) async {
     final missing = taskIds
@@ -120,7 +120,7 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
 
     _loadingTaskIds.addAll(missing);
 
-    const chunkSize = 10; // Firestore whereIn max 10
+    const chunkSize = 10;
     for (var i = 0; i < missing.length; i += chunkSize) {
       final chunk = missing.sublist(i, (i + chunkSize).clamp(0, missing.length));
 
@@ -131,7 +131,7 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
           _taskCache[doc.id] = doc.data();
         }
       } catch (_) {
-        // ignore (UI will show fallback values)
+
       } finally {
         for (final id in chunk) {
           _loadingTaskIds.remove(id);
@@ -142,13 +142,13 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
     if (mounted) setState(() {});
   }
 
-  // ----------------- ACTIONS (approve / reject) -----------------
+
 
   Future<void> _approveSubmission({
     required String submissionId,
     required String taskId,
   }) async {
-    if (taskId.isEmpty) return; // ✅ safety
+    if (taskId.isEmpty) return;
 
     final submissionRef = _submissionsRef.doc(submissionId);
     final taskRef = _tasksRef.doc(taskId);
@@ -200,7 +200,7 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
 
     if (newPoints == null) return;
 
-    // ✅ Unlock rewards
+
     try {
       await RewardService.unlockEligibleRewards(
         familyId: widget.familyId,
@@ -215,14 +215,14 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
       }
     }
 
-    // ✅ Sync achievements automatically
+
     try {
       await AchievementService.syncProgress(
         familyId: widget.familyId,
         childId: widget.childId,
       );
     } catch (_) {
-      // ignore
+
     }
 
     if (!mounted) return;
@@ -235,7 +235,7 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
     required String submissionId,
     required String taskId,
   }) async {
-    if (taskId.isEmpty) return; // ✅ safety
+    if (taskId.isEmpty) return;
 
     final submissionRef = _submissionsRef.doc(submissionId);
     final taskRef = _tasksRef.doc(taskId);
@@ -355,7 +355,7 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
     if (ok == true) onYes();
   }
 
-  // ----------------- PAGE -----------------
+
 
   @override
   Widget build(BuildContext context) {
@@ -416,14 +416,14 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
 
               final allDocs = (snap.data?.docs ?? []).toList();
 
-              // ✅ ترتيب محلي (بدون orderBy => ما في index)
+
               allDocs.sort((a, b) {
                 final da = _tsToDateSafe(a.data()['submittedAt']);
                 final db = _tsToDateSafe(b.data()['submittedAt']);
-                return db.compareTo(da); // desc
+                return db.compareTo(da);
               });
 
-              /// ✅ فلترة محلية status=submitted
+
               final docs = allDocs.where((d) {
                 final s = d.data();
                 return (s['status'] ?? '').toString() == 'submitted';
@@ -431,7 +431,7 @@ class _ParentChildSubmissionsPageState extends State<ParentChildSubmissionsPage>
 
               final pendingCount = docs.length;
 
-              // preload tasks in background (batch) - avoid calling directly in build
+
               final taskIds = docs
                   .map((d) => (d.data()['taskId'] ?? '').toString())
                   .where((id) => id.isNotEmpty)

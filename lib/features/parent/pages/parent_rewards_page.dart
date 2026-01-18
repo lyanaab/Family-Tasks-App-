@@ -47,7 +47,7 @@ class ParentRewardsPage extends StatelessWidget {
         actions: const [SizedBox(width: 6)],
       ),
 
-      // ✅ CTA primary
+
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
@@ -76,7 +76,7 @@ class ParentRewardsPage extends StatelessWidget {
           ),
           child: CustomScrollView(
             slivers: [
-              // ✅ Top overview card
+
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
@@ -84,7 +84,7 @@ class ParentRewardsPage extends StatelessWidget {
                 ),
               ),
 
-              // ✅ List
+
               StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
                 stream: rewardsRef.snapshots(),
                 builder: (context, snap) {
@@ -163,7 +163,7 @@ class ParentRewardsPage extends StatelessWidget {
     );
   }
 
-  /* ------------------------------ BottomSheet Add/Edit ------------------------------ */
+
 
   static Future<void> _openRewardSheet(
       BuildContext context, {
@@ -416,7 +416,7 @@ class ParentRewardsPage extends StatelessWidget {
   }
 }
 
-/* ------------------------------ Overview card ------------------------------ */
+
 
 class _RewardsOverviewCard extends StatelessWidget {
   final String familyId;
@@ -517,7 +517,7 @@ class _RewardsOverviewCard extends StatelessWidget {
   }
 }
 
-/* ------------------------------ Cards ------------------------------ */
+
 
 class _RewardCard extends StatelessWidget {
   final String title;
@@ -667,7 +667,7 @@ class _EmptyCardRewards extends StatelessWidget {
   }
 }
 
-/* ------------------------------ Small building blocks ------------------------------ */
+
 
 class _MiniBtn extends StatelessWidget {
   final IconData icon;

@@ -58,7 +58,7 @@ class ParentSettingsPage extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
             children: [
-              // =================== ACCOUNT ===================
+
               StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
                 stream: familyDoc.snapshots(),
                 builder: (context, snap) {
@@ -80,7 +80,7 @@ class ParentSettingsPage extends StatelessWidget {
 
               const SizedBox(height: 16),
 
-              // =================== SECURITY ===================
+
               const _SectionTitle(
                 title: 'Security',
                 subtitle: 'Keep your account safe',
@@ -97,7 +97,7 @@ class ParentSettingsPage extends StatelessWidget {
 
               const SizedBox(height: 16),
 
-              // =================== FAMILY ===================
+
               const _SectionTitle(
                 title: 'Family',
                 subtitle: 'Manage children accounts',
@@ -151,7 +151,7 @@ class ParentSettingsPage extends StatelessWidget {
     );
   }
 
-  // =================== Actions ===================
+
 
   static Future<void> _sendPasswordReset(BuildContext context) async {
     final email = FirebaseAuth.instance.currentUser?.email;
@@ -951,7 +951,6 @@ class _SoftEmptyCard extends StatelessWidget {
   }
 }
 
-/* ---------- dialog + field helpers ---------- */
 
 class _DialogBtn extends StatelessWidget {
   final String text;

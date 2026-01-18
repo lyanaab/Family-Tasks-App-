@@ -34,8 +34,7 @@ class _ChildAchievementsPageState extends State<ChildAchievementsPage> {
       .doc(widget.childId)
       .collection('achievements');
 
-  /// ✅ Query آمن (بدون where وبدون orderBy مركّب وبدون الاعتماد على createdAt)
-  /// نخلي الترتيب الأساسي بسيط، وبنعمل ترتيب "المنطق الحقيقي" محلياً.
+
   Query<Map<String, dynamic>> _query() {
     return _achRef.orderBy('title');
   }
@@ -83,10 +82,10 @@ class _ChildAchievementsPageState extends State<ChildAchievementsPage> {
       final ra = ta <= 0 ? 0.0 : (pa / ta);
       final rb = tb <= 0 ? 0.0 : (pb / tb);
 
-      final byRatio = rb.compareTo(ra); // الأكبر أولاً
+      final byRatio = rb.compareTo(ra);
       if (byRatio != 0) return byRatio;
 
-      // 3) fallback: createdAt (إذا موجود)
+
       final tsa = da['createdAt'];
       final tsb = db['createdAt'];
       final aMs = (tsa is Timestamp) ? tsa.millisecondsSinceEpoch : 0;
@@ -201,7 +200,7 @@ class _ChildAchievementsPageState extends State<ChildAchievementsPage> {
 
                   final allDocs = snap.data?.docs ?? [];
 
-                  // ✅ فلترة محلية
+
                   var filtered = allDocs.where((d) {
                     final unlocked = (d.data()['unlocked'] ?? false) == true;
                     switch (_filter) {
@@ -223,7 +222,7 @@ class _ChildAchievementsPageState extends State<ChildAchievementsPage> {
                     );
                   }
 
-                  // ✅ ترتيب محلي
+
                   filtered = _sortLocally(filtered);
 
                   return SliverPadding(
@@ -260,7 +259,7 @@ class _ChildAchievementsPageState extends State<ChildAchievementsPage> {
   }
 }
 
-/* ------------------------------ UI ------------------------------ */
+
 
 class _SegmentFilters extends StatelessWidget {
   final _AchFilter value;
