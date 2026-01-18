@@ -60,7 +60,6 @@ class _ChildTasksPageState extends State<ChildTasksPage> {
       .doc(_familyId)
       .collection('submissions');
 
-  // ✅ نفس طريقة الأب (Hardcoded key) — عشان رفع الطفل يشتغل 100%
   static const String _imgbbApiKey = 'e09114e383ebe65fbce890355825203b';
 
   Future<String?> _uploadImageToImgBB(File file) async {
@@ -341,7 +340,6 @@ class _ChildTasksPageState extends State<ChildTasksPage> {
     );
   }
 
-  // ✅ Submit with/without photo
   Future<void> _submitTaskProofOptional({
     required String taskId,
     required int stars,
@@ -384,7 +382,7 @@ class _ChildTasksPageState extends State<ChildTasksPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Photo upload failed. Try again.')),
           );
-          return; // لأنه اختار "With photo"
+          return;
         }
         proofUrl = url;
       }
@@ -405,7 +403,7 @@ class _ChildTasksPageState extends State<ChildTasksPage> {
         tx.set(submissionRef, {
           'taskId': taskId,
           'childId': childId,
-          'imageUrl': proofUrl, // ✅ ممكن null
+          'imageUrl': proofUrl,
           'status': 'submitted',
           'submittedAt': now,
           'reviewedAt': null,
@@ -580,7 +578,7 @@ class _ChildTasksPageState extends State<ChildTasksPage> {
                       ),
                     ),
 
-                    // list
+
                     SliverToBoxAdapter(
                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 220),
@@ -693,7 +691,6 @@ class _NoGlowScroll extends ScrollBehavior {
   }
 }
 
-/* ------------------------------ HUD ------------------------------ */
 
 class _MissionHudCard extends StatelessWidget {
   final String bubbleText;
@@ -989,7 +986,6 @@ class _BadgePill extends StatelessWidget {
   }
 }
 
-/* ------------------------------ MISSION CARD ------------------------------ */
 
 class _MissionCardInteractive extends StatelessWidget {
   final String id;
@@ -1453,7 +1449,6 @@ class _TinyChip extends StatelessWidget {
   }
 }
 
-/* ------------------------------ PICK BUTTON ------------------------------ */
 
 class _BigPickButton extends StatelessWidget {
   final IconData icon;
@@ -1516,7 +1511,6 @@ class _BigPickButton extends StatelessWidget {
   }
 }
 
-/* ------------------------------ EMPTY ------------------------------ */
 
 class _EmptyForTab extends StatelessWidget {
   final _TaskTab tab;
@@ -1586,7 +1580,6 @@ class _EmptyForTab extends StatelessWidget {
   }
 }
 
-/* ------------------------------ FLOATING TIGER ------------------------------ */
 
 class _FloatingTiger extends StatefulWidget {
   final Widget child;

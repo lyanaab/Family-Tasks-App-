@@ -3,8 +3,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../providers/session_provider.dart';
 import '../../../core/constants/colors.dart';
+import '../../../providers/session_provider.dart';
+import 'child_shell.dart';
 
 class ChildCompletedTasksPage extends StatelessWidget {
   const ChildCompletedTasksPage({super.key});
@@ -14,168 +15,133 @@ class ChildCompletedTasksPage extends StatelessWidget {
     final familyId = FirebaseAuth.instance.currentUser?.uid;
     final childId = context.watch<SessionProvider>().lastChildId;
 
+    Widget content;
+
     if (familyId == null) {
-      return const Scaffold(body: Center(child: Text('Not logged in')));
-    }
-    if (childId == null || childId.isEmpty) {
-      return Scaffold(
-        backgroundColor: AppColors.bgTop,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          surfaceTintColor: Colors.transparent,
-          title: const Text('Wins'),
-          centerTitle: true,
-        ),
-        body: const Center(child: Text('Pick a player first')),
+      content = const Center(child: Text('Not logged in'));
+    } else if (childId == null || childId.isEmpty) {
+      content = const Center(child: Text('Pick a player first'));
+    } else {
+      final tasksQuery = FirebaseFirestore.instance
+          .collection('families')
+          .doc(familyId)
+          .collection('tasks')
+          .where('assignedChildId', isEqualTo: childId)
+          .where('status', isEqualTo: 'approved');
+
+      content = StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+        stream: tasksQuery.snapshots(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError) {
+            return Center(child: Text('Error: ${snapshot.error}'));
+          }
+
+          final docs = snapshot.data?.docs ?? [];
+
+          docs.sort((a, b) {
+            final ta = a.data()['createdAt'];
+            final tb = b.data()['createdAt'];
+            final am = (ta is Timestamp) ? ta.millisecondsSinceEpoch : 0;
+            final bm = (tb is Timestamp) ? tb.millisecondsSinceEpoch : 0;
+            return bm.compareTo(am);
+          });
+
+          final totalWins = docs.length;
+          final stars = docs.fold<int>(0, (sum, d) {
+            final p = d.data()['points'];
+            return sum + ((p is num) ? p.toInt() : 0);
+          });
+
+          if (docs.isEmpty) {
+            return const _WinsEmptyState();
+          }
+
+          return ScrollConfiguration(
+            behavior: const _NoGlowScroll(),
+            child: CustomScrollView(
+              physics: const BouncingScrollPhysics(),
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+                    child: _WinsHeaderCard(
+                      totalWins: totalWins,
+                      totalStars: stars,
+                    ),
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 2, 16, 10),
+                    child: Row(
+                      children: const [
+                        Text(
+                          'Completed Missions',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            color: AppColors.textDark,
+                            letterSpacing: -0.2,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Text('🏆', style: TextStyle(fontSize: 16)),
+                      ],
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  sliver: SliverList.separated(
+                    itemCount: docs.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 10),
+                    itemBuilder: (context, i) {
+                      final data = docs[i].data();
+                      final title = (data['title'] ?? 'Mission').toString();
+                      final category = (data['category'] ?? '').toString();
+                      final points = data['points'];
+                      final pointsInt = (points is num) ? points.toInt() : 0;
+
+                      final createdAt = data['createdAt'];
+                      final dateText = _formatDate(createdAt);
+
+                      return _WinTile(
+                        title: title,
+                        category: category,
+                        points: pointsInt,
+                        dateText: dateText,
+                      );
+                    },
+                  ),
+                ),
+                const SliverToBoxAdapter(child: SizedBox(height: 90)),
+              ],
+            ),
+          );
+        },
       );
     }
 
-    // ✅ Approved only (avoid orderBy to prevent composite index requirements)
-    final tasksQuery = FirebaseFirestore.instance
-        .collection('families')
-        .doc(familyId)
-        .collection('tasks')
-        .where('assignedChildId', isEqualTo: childId)
-        .where('status', isEqualTo: 'approved');
-
-    return Scaffold(
-      backgroundColor: AppColors.bgTop,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Wins',
-          style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: -0.2),
-        ),
-        centerTitle: true,
-      ),
-      body: SafeArea(
-        top: false,
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-            boxShadow: [
-              BoxShadow(
-                blurRadius: 18,
-                offset: const Offset(0, -8),
-                color: Colors.black.withOpacity(0.05),
-              ),
-            ],
-          ),
-          child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-            stream: tasksQuery.snapshots(),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (snapshot.hasError) {
-                return Center(child: Text('Error: ${snapshot.error}'));
-              }
-
-              final docs = snapshot.data?.docs ?? [];
-
-              // local sort by createdAt
-              docs.sort((a, b) {
-                final ta = a.data()['createdAt'];
-                final tb = b.data()['createdAt'];
-                final am = (ta is Timestamp) ? ta.millisecondsSinceEpoch : 0;
-                final bm = (tb is Timestamp) ? tb.millisecondsSinceEpoch : 0;
-                return bm.compareTo(am);
-              });
-
-              final totalWins = docs.length;
-              final stars = docs.fold<int>(0, (sum, d) {
-                final p = d.data()['points'];
-                return sum + ((p is num) ? p.toInt() : 0);
-              });
-
-              if (docs.isEmpty) {
-                return const _WinsEmptyState();
-              }
-
-              return ScrollConfiguration(
-                behavior: const _NoGlowScroll(),
-                child: CustomScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  slivers: [
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-                        child: _WinsHeaderCard(
-                          totalWins: totalWins,
-                          totalStars: stars,
-                        ),
-                      ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 2, 16, 10),
-                        child: Row(
-                          children: const [
-                            Text(
-                              'Completed Missions',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w900,
-                                color: AppColors.textDark,
-                                letterSpacing: -0.2,
-                              ),
-                            ),
-                            SizedBox(width: 8),
-                            Text('🏆', style: TextStyle(fontSize: 16)),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                      sliver: SliverList.separated(
-                        itemCount: docs.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 10),
-                        itemBuilder: (context, i) {
-                          final data = docs[i].data();
-                          final title = (data['title'] ?? 'Mission').toString();
-                          final category = (data['category'] ?? '').toString();
-                          final points = data['points'];
-                          final pointsInt = (points is num) ? points.toInt() : 0;
-
-                          final createdAt = data['createdAt'];
-                          final dateText = _formatDate(createdAt);
-
-                          return _WinTile(
-                            title: title,
-                            category: category,
-                            points: pointsInt,
-                            dateText: dateText,
-                          );
-                        },
-                      ),
-                    ),
-                    const SliverToBoxAdapter(child: SizedBox(height: 90)),
-                  ],
-                ),
-              );
-            },
-          ),
-        ),
-      ),
+    return ChildShell(
+      title: 'Wins',
+      topSafeArea: false,
+      allowSwitchPlayer: false,
+      allowLogout: false,
+      body: content,
     );
   }
 
   static String _formatDate(dynamic createdAt) {
     if (createdAt is! Timestamp) return '';
     final dt = createdAt.toDate();
-    // simple readable format (no intl dependency)
     final mm = dt.month.toString().padLeft(2, '0');
     final dd = dt.day.toString().padLeft(2, '0');
     return '$dd/$mm/${dt.year}';
   }
 }
-
-/* ------------------------------ UI ------------------------------ */
 
 class _NoGlowScroll extends ScrollBehavior {
   const _NoGlowScroll();

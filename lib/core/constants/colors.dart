@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // Brand (حسب الديزاين)
-  static const Color primary = Color(0xFFEF6A57); // Coral = CTA
-  static const Color accent = Color(0xFFF7B500); // Yellow = highlights
+  // Brand
+  static const Color primary = Color(0xFFEF6A57);
+  static const Color accent = Color(0xFFF7B500);
 
   // Background gradient
   static const Color bgTop = Color(0xFFFFF3E3);

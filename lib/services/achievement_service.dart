@@ -5,9 +5,9 @@ class AchievementService {
 
   static final _db = FirebaseFirestore.instance;
 
-  // ---- Definitions (change/add as you like) ----
+
   static const _defs = <_AchDef>[
-    // points milestones
+
     _AchDef(
       id: 'points_100',
       title: 'Reach 100 points',
@@ -23,7 +23,7 @@ class AchievementService {
       target: 300,
     ),
 
-    // approved tasks milestones
+
     _AchDef(
       id: 'tasks_5',
       title: 'Complete 5 tasks',
@@ -39,7 +39,7 @@ class AchievementService {
       target: 20,
     ),
 
-    // category streaks (counts)
+
     _AchDef(
       id: 'study_10',
       title: 'Finish 10 Study tasks',
@@ -58,7 +58,7 @@ class AchievementService {
     ),
   ];
 
-  // ---- Public API ----
+
   static CollectionReference<Map<String, dynamic>> _achievementsRef({
     required String familyId,
     required String childId,
@@ -81,7 +81,6 @@ class AchievementService {
   }) =>
       _db.collection('families').doc(familyId).collection('tasks');
 
-  /// Ensure default achievements exist (with fixed ids)
   static Future<void> ensureDefaults({
     required String familyId,
     required String childId,
@@ -95,8 +94,8 @@ class AchievementService {
         doc,
         {
           'title': d.title,
-          'category': d.category, // string (TaskCategory name)
-          'metric': d.metric.name, // points / approvedTasks / categoryApprovedTasks
+          'category': d.category,
+          'metric': d.metric.name,
           'target': d.target,
           'progress': 0,
           'unlocked': false,
@@ -110,22 +109,17 @@ class AchievementService {
     await batch.commit();
   }
 
-  /// Recompute progress/unlocks from Firestore
   static Future<void> syncProgress({
     required String familyId,
     required String childId,
   }) async {
-    // 1) ensure docs exist
     await ensureDefaults(familyId: familyId, childId: childId);
 
-    // 2) read child points
     final childSnap = await _childRef(familyId: familyId, childId: childId).get();
     final childData = childSnap.data() ?? {};
     final pointsNum = (childData['points'] ?? 0) as num;
     final points = pointsNum.toInt();
 
-    // 3) read approved tasks for that child
-    // NOTE: for small apps this is fine. If it grows, we can optimize with counts/aggregates.
     final tasksSnap = await _tasksRef(familyId: familyId)
         .where('assignedChildId', isEqualTo: childId)
         .where('status', isEqualTo: 'approved')
@@ -133,7 +127,6 @@ class AchievementService {
 
     final approvedCount = tasksSnap.docs.length;
 
-    // category counts
     final Map<String, int> catCounts = {};
     for (final doc in tasksSnap.docs) {
       final data = doc.data();
@@ -141,7 +134,6 @@ class AchievementService {
       catCounts[cat] = (catCounts[cat] ?? 0) + 1;
     }
 
-    // 4) update achievements
     final achRef = _achievementsRef(familyId: familyId, childId: childId);
     final batch = _db.batch();
     final now = Timestamp.now();
@@ -168,7 +160,6 @@ class AchievementService {
         {
           'progress': progress,
           'unlocked': unlocked,
-          // only set unlockedAt when first unlocked
           if (unlocked) 'unlockedAt': FieldValue.serverTimestamp(),
           'updatedAt': now,
         },
@@ -180,7 +171,6 @@ class AchievementService {
   }
 }
 
-// ---- Internal model ----
 enum _AchMetric { points, approvedTasks, categoryApprovedTasks }
 
 class _AchDef {

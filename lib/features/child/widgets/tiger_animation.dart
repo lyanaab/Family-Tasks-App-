@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
 class TigerAnimation extends StatelessWidget {
-  /// XP progress from 0.0 to 1.0
   final double xpRatio;
 
-  /// Optional size
+
   final double height;
 
   const TigerAnimation({
@@ -15,10 +14,6 @@ class TigerAnimation extends StatelessWidget {
   });
 
   String _asset() {
-    // Mood rules:
-    // 0%      => sleepy/sad
-    // 1–60%   => happy
-    // 60%+    => excited
     if (xpRatio <= 0.0) return 'assets/animations/tiger_sad.json';
     if (xpRatio < 0.60) return 'assets/animations/tiger_happy.json';
     return 'assets/animations/tiger_excited.json';

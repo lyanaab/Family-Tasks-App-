@@ -57,15 +57,12 @@ class MyApp extends StatelessWidget {
          '/child_tasks': (context) => const ChildTasksPage(),
         '/child_rewards': (context) => const ChildRewardsPage(),
         '/child_completed_tasks': (context) => const ChildCompletedTasksPage(),
-         //'/child_fun': (context) => const ChildFunPage(),
 
-         //'/task_submit': (context) => const TaskSubmitPage(),
         '/parent_rewards': (context) => const ParentRewardsPage(),
       },
 
 
       onGenerateRoute: (settings) {
-        // Achievements list page (requires familyId + childId)
         if (settings.name == '/child_achievements') {
           final args =
               (settings.arguments as Map?)?.cast<String, dynamic>() ?? {};
