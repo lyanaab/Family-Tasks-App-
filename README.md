@@ -334,13 +334,13 @@ This project demonstrates practical implementation of:
 
 ---
 
-##  Authors
+##  Developed by
 
 - Lyana Abu Baker
 - Omar Kmail
 - Anas Kmail
 
-Program: Computer Systems Engineering
+Major: Computer Systems Engineering
 
 ---
 
