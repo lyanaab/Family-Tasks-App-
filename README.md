@@ -226,12 +226,13 @@ Achievements are updated automatically when:
 3. The corresponding achievement's `progress` value increments.
 4. The system checks:
 
- ```dart
-if (progress >= target) {
+
+``` dart
+if(progress >= target) {
 unlocked = true;
 unlockedAt = currentTimestamp;
 }
- ```
+```
 
 5. The updated achievement is saved to Firestore.
 6. The Child UI reflects the change in real time.
