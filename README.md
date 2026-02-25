@@ -7,7 +7,7 @@ Designed as a flutter final project with a modular architecture and clean struct
 
 ---
 
-## 📱 Overview
+##  Overview
 
 Family Tasks App allows parents to assign tasks to their children, track progress, approve submissions, and manage rewards — all within a secure and gamified environment.
 
@@ -15,7 +15,7 @@ Children can log in using a PIN, complete tasks, upload optional photos, earn po
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 ### 👩‍👧 Parent Features
 - Secure email authentication
@@ -38,7 +38,7 @@ Children can log in using a PIN, complete tasks, upload optional photos, earn po
 
 ---
 
-## 🏗️ Architecture & Structure
+##  Architecture & Structure
 
 The project follows a feature-based modular architecture:
 
@@ -61,7 +61,7 @@ lib/
 └── main.dart               # App entry point
 ```
 
-### 🔎 Architecture Explanation
+###  Architecture Explanation
 
 - **core/** → Global configuration and app constants.
 - **features/** → Organized by app features instead of file types.
@@ -125,7 +125,7 @@ families (collection)
 │ │ └── createdAt
 ```
 
-### 🔎 Design Notes
+###  Design Notes
 
 - Each family has its own isolated document.
 - All related data is scoped under the family document.
@@ -134,11 +134,11 @@ families (collection)
 - Task submissions are separated from tasks to support review workflows.
 ---
 
-## 🔁 Data Flow
+##  Data Flow
 
 The application follows a layered data flow pattern to ensure separation of concerns and maintain clean architecture.
 
-### 📌 Task Assignment Flow (Parent → Child)
+###  Task Assignment Flow (Parent → Child)
 
 1. The Parent UI triggers a Provider method.
 2. The Provider calls the appropriate Service layer.
@@ -148,7 +148,7 @@ The application follows a layered data flow pattern to ensure separation of conc
 
 ---
 
-### 📌 Task Submission Flow (Child → Parent)
+###  Task Submission Flow (Child → Parent)
 
 1. The Child submits a completed task.
 2. The Provider calls the Submission Service.
@@ -158,7 +158,7 @@ The application follows a layered data flow pattern to ensure separation of conc
 
 ---
 
-### 📌 Achievement Update Flow
+###  Achievement Update Flow
 
 1. When a task is approved, the Service updates achievement progress.
 2. The system compares `progress` with `target`.
@@ -169,7 +169,7 @@ The application follows a layered data flow pattern to ensure separation of conc
 
 ---
 
-### 🧠 Architectural Principle
+###  Architectural Principle
 
 The data flow follows:
 
@@ -181,7 +181,7 @@ This ensures:
 - Real-time updates using Firestore streams
 ---
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 - Flutter (Dart)
 - Firebase Authentication
@@ -197,13 +197,13 @@ This ensures:
 
 ---
 
-## 🏆 Achievement Logic
+##  Achievement Logic
 
 The application includes a dynamic achievement system designed to encourage consistency and task completion.
 
 Each child has an `achievements` subcollection inside their document.
 
-### 📊 Achievement Fields
+###  Achievement Fields
 
 Each achievement document contains:
 
@@ -217,7 +217,7 @@ Each achievement document contains:
 
 ---
 
-### ⚙️ How Achievements Update
+###  How Achievements Update
 
 Achievements are updated automatically when:
 
@@ -239,7 +239,7 @@ unlockedAt = currentTimestamp;
 
 ---
 
-### 🎮 Gamification Design
+###  Gamification Design
 
 This logic allows:
 
@@ -252,7 +252,7 @@ The achievement system demonstrates conditional updates, dynamic progress tracki
 
 ---
 
-## 📦 Major Dependencies
+##  Major Dependencies
 
 ```yaml
 firebase_core
@@ -269,7 +269,7 @@ google_fonts
 
 ---
 
-## 🔐 Authentication Flow
+##  Authentication Flow
 
 - Single Firebase account per family
 - Parent login via email and password
@@ -279,14 +279,14 @@ google_fonts
 
 ---
 
-## 📸 Media Handling
+##  Media Handling
 
 - Optional image upload for task submissions
 - Firebase Storage integration
 - Secure file handling
 ---
 
-## 🚀 How to Run the Project
+##  How to Run the Project
 
 1. Clone the repository:
 ```bash
@@ -306,8 +306,19 @@ google_fonts
 ```
 ---
 
-## 📷 Screenshots
+##  Demo Video
 
+Watch the application demo here:
+
+🔗 [Watch on YouTube](https://www.youtube.com/watch?v=HCwkkjAvqHY)
+
+The video demonstrates:
+- Parent registration & login
+- Child PIN authentication
+- Task assignment flow
+- Task submission 
+- Reward redemption
+- Achievement unlocking
 ---
 
 ## 🎓 Academic Context
@@ -323,7 +334,7 @@ This project demonstrates practical implementation of:
 
 ---
 
-## 👩‍💻 Authors
+##  Authors
 
 - Lyana Abu Baker
 - Omar Kmail
