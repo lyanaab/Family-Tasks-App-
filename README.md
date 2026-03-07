@@ -305,20 +305,20 @@ google_fonts
    flutter run
 ```
 ---
+## 🎬 Demo Video
 
-##  Demo Video
+Click the thumbnail below to watch the application demo:
 
-Watch the application demo here:
-
-🔗 [Watch on YouTube](https://www.youtube.com/watch?v=HCwkkjAvqHY)
+[![Watch the Demo](https://img.youtube.com/vi/HCwkkjAvqHY/maxresdefault.jpg)](https://www.youtube.com/watch?v=HCwkkjAvqHY)
 
 The video demonstrates:
 - Parent registration & login
 - Child PIN authentication
 - Task assignment flow
-- Task submission 
+- Task submission
 - Reward redemption
 - Achievement unlocking
+
 ---
 
 ## 🎓 Academic Context
