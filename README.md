@@ -14,6 +14,9 @@ Family Tasks App allows parents to assign tasks to their children, track progres
 Children can log in using a PIN, complete tasks, upload optional photos, earn points, and unlock achievements.
 
 ---
+## 🎥 Demo
+
+[![App Demo](https://img.youtube.com/vi/HCwkkjAvqHY/maxresdefault.jpg)](https://www.youtube.com/watch?v=HCwkkjAvqHY)
 
 ##  Key Features
 
@@ -305,20 +308,20 @@ google_fonts
    flutter run
 ```
 ---
-## 🎬 Demo Video
 
-Click the thumbnail below to watch the application demo:
+##  Demo Video
 
-[![Watch the Demo](https://img.youtube.com/vi/HCwkkjAvqHY/maxresdefault.jpg)](https://www.youtube.com/watch?v=HCwkkjAvqHY)
+Watch the application demo here:
+
+🔗 [Watch on YouTube](https://www.youtube.com/watch?v=HCwkkjAvqHY)
 
 The video demonstrates:
 - Parent registration & login
 - Child PIN authentication
 - Task assignment flow
-- Task submission
+- Task submission 
 - Reward redemption
 - Achievement unlocking
-
 ---
 
 ## 🎓 Academic Context
@@ -334,13 +337,13 @@ This project demonstrates practical implementation of:
 
 ---
 
-##  Developed by
+##  Developed By
 
 - Lyana Abu Baker
 - Omar Kmail
 - Anas Kmail
 
-Major: Computer Systems Engineering
+Major: Computer Systems Engineering at Arab American University Palestine
 
 ---
 
